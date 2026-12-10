@@ -304,3 +304,12 @@ h3.sub { font-size: 1.5rem; }
 .preco-vista { font-size: 1rem; color: var(--lua-suave); }
 .oferta-acao .preco { padding: 20px 26px; }
 .oferta-acao .preco-parcela { font-size: 2.6rem; }
+.hero-insta { flex-basis: 100%; display: inline-flex; align-items: center; gap: 8px; color: var(--lua); font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+.hero-insta svg { width: 18px; height: 18px; }
+.hero-insta:hover span { text-decoration: underline; }
+.insta-sec .duas { align-items: center; }
+.insta-sec .botao { color: var(--lua); }
+.insta-sec .botao svg { width: 20px; height: 20px; }
+.insta-embed { display: grid; justify-items: center; }
+.insta-embed .instagram-media { background: #fff; border: 0; border-radius: var(--raio); margin: 0 !important; max-width: 420px !important; min-width: 280px !important; width: 100%; padding: 24px; text-align: center; }
+.insta-embed .instagram-media a { color: var(--tinta); }
