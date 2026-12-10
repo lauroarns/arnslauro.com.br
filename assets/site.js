@@ -43,7 +43,7 @@
 
   // ===== Desafio 21 Dias de Autodomínio =====
   // Link de checkout da Hotmart. Enquanto estiver vazio, os botões abrem o WhatsApp.
-  var CHECKOUT_DESAFIO = "";
+  var CHECKOUT_DESAFIO = "https://pay.hotmart.com/X108872771I";
   var params = new URLSearchParams(location.search);
   var origem = (params.get("de") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
   var nomesOrigem = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
