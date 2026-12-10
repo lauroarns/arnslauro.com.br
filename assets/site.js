@@ -75,7 +75,7 @@
       if (d.profilePictureUrl) cab.querySelector(".insta-cab-foto").src = d.profilePictureUrl;
       var n = Number(d.followersCount);
       if (n > 0) {
-        var txt = n >= 1000 ? (n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil seguidores" : n.toLocaleString("pt-BR") + " seguidores";
+        var txt = n >= 1000 ? (Math.floor(n / 100) / 10).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil seguidores" : n.toLocaleString("pt-BR") + " seguidores";
         cab.querySelector(".insta-cab-num").textContent = txt;
       }
       cab.hidden = false;
