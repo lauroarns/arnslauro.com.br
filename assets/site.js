@@ -67,18 +67,38 @@
     if (d) d.href = "desafio.html?de=" + origem;
   }
 
-  // Cabeçalho do Instagram (foto, @ e seguidores) a partir do feed do Behold
+  // Instagram: cabeçalho (foto, @, seguidores) e grade = 3 fixadas (no HTML) + recentes do feed do Behold
   var cab = document.querySelector(".insta-cab");
-  if (cab && window.fetch) {
+  var grade = document.getElementById("ig-grade");
+  if ((cab || grade) && window.fetch) {
     fetch("https://feeds.behold.so/cXRzis1Y0tKWJw3WsnZn").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
-      if (d.profilePictureUrl) cab.querySelector(".insta-cab-foto").src = d.profilePictureUrl;
-      var n = Number(d.followersCount);
-      if (n > 0) {
-        var txt = n >= 1000 ? (Math.floor(n / 100) / 10).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil seguidores" : n.toLocaleString("pt-BR") + " seguidores";
-        cab.querySelector(".insta-cab-num").textContent = txt;
+      if (cab) {
+        if (d.profilePictureUrl) cab.querySelector(".insta-cab-foto").src = d.profilePictureUrl;
+        var n = Number(d.followersCount);
+        if (n > 0) {
+          cab.querySelector(".insta-cab-num").textContent = n >= 1000
+            ? (Math.floor(n / 100) / 10).toLocaleString("pt-BR") + " mil seguidores"
+            : n.toLocaleString("pt-BR") + " seguidores";
+        }
+        cab.hidden = false;
       }
-      cab.hidden = false;
+      if (grade && d.posts) {
+        var fixados = Array.prototype.map.call(grade.querySelectorAll("a"), function (a) { return a.href.replace(/\/$/, "").split("/").pop(); });
+        d.posts.forEach(function (p) {
+          var cod = (p.permalink || "").replace(/\/$/, "").split("/").pop();
+          if (fixados.indexOf(cod) >= 0) return;
+          var s = p.sizes || {};
+          var img = (s.medium && s.medium.mediaUrl) || (s.small && s.small.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+          if (!img || !p.permalink) return;
+          var a = document.createElement("a");
+          a.className = "ig-item"; a.href = p.permalink; a.target = "_blank"; a.rel = "noopener";
+          a.setAttribute("data-link", "instagram-post");
+          var im = document.createElement("img");
+          im.src = img; im.loading = "lazy"; im.alt = (p.prunedCaption || "Publicação no Instagram").slice(0, 120);
+          a.appendChild(im); grade.appendChild(a);
+        });
+      }
     }).catch(function () {});
   }
 

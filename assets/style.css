@@ -320,3 +320,8 @@ h3.sub { font-size: 1.5rem; }
 .insta-cab-texto b { font-weight: 600; }
 .insta-cab-num { font-size: 0.92rem; color: var(--lua-suave); }
 .insta-cab-seguir { flex: none; font-weight: 600; font-size: 0.92rem; padding: 8px 16px; border-radius: 999px; background: var(--aurora); color: var(--noite); }
+.ig-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: var(--raio); overflow: hidden; }
+.ig-item { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--noite-2); overflow: hidden; }
+.ig-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease; }
+.ig-item:hover img { transform: scale(1.03); }
+.ig-pin { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); rotate: 45deg; }
