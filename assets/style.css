@@ -313,3 +313,4 @@ h3.sub { font-size: 1.5rem; }
 .insta-embed { display: grid; justify-items: center; }
 .insta-embed .instagram-media { background: #fff; border: 0; border-radius: var(--raio); margin: 0 !important; max-width: 420px !important; min-width: 280px !important; width: 100%; padding: 24px; text-align: center; }
 .insta-embed .instagram-media a { color: var(--tinta); }
+.insta-feed { width: 100%; min-width: 0; }
