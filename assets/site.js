@@ -62,7 +62,7 @@
   // Página de links: ?de=instagram | tiktok | youtube muda a mensagem do WhatsApp e segue para o desafio
   if (document.body.getAttribute("data-pagina") === "links" && origem) {
     var wa = document.querySelector('a[data-link="terapia"]');
-    if (wa) wa.href = "https://wa.me/5541992031340?text=" + encodeURIComponent("Oi Lauro, vim pelo " + (nomesOrigem[origem] || "seu link") + " e gostaria de agendar uma conversa inicial.");
+    if (wa) wa.href = "https://wa.me/5541992031340?text=" + encodeURIComponent("Oi Lauro, vim pelo " + (nomesOrigem[origem] || "seu link") + " e gostaria de agendar uma sessão.");
     var d = document.querySelector('a[data-link="desafio"]');
     if (d) d.href = "desafio.html?de=" + origem;
   }
