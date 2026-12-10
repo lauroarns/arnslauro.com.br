@@ -314,3 +314,9 @@ h3.sub { font-size: 1.5rem; }
 .insta-embed .instagram-media { background: #fff; border: 0; border-radius: var(--raio); margin: 0 !important; max-width: 420px !important; min-width: 280px !important; width: 100%; padding: 24px; text-align: center; }
 .insta-embed .instagram-media a { color: var(--tinta); }
 .insta-feed { width: 100%; min-width: 0; }
+.insta-cab { display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 12px 14px; margin-bottom: 12px; border-radius: var(--raio); background: var(--noite-2); border: 1px solid var(--linha-noite); color: var(--lua); }
+.insta-cab-foto { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--aurora); flex: none; }
+.insta-cab-texto { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.insta-cab-texto b { font-weight: 600; }
+.insta-cab-num { font-size: 0.92rem; color: var(--lua-suave); }
+.insta-cab-seguir { flex: none; font-weight: 600; font-size: 0.92rem; padding: 8px 16px; border-radius: 999px; background: var(--aurora); color: var(--noite); }

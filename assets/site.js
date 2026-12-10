@@ -67,6 +67,21 @@
     if (d) d.href = "desafio.html?de=" + origem;
   }
 
+  // Cabeçalho do Instagram (foto, @ e seguidores) a partir do feed do Behold
+  var cab = document.querySelector(".insta-cab");
+  if (cab && window.fetch) {
+    fetch("https://feeds.behold.so/cXRzis1Y0tKWJw3WsnZn").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      if (d.profilePictureUrl) cab.querySelector(".insta-cab-foto").src = d.profilePictureUrl;
+      var n = Number(d.followersCount);
+      if (n > 0) {
+        var txt = n >= 1000 ? (n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil seguidores" : n.toLocaleString("pt-BR") + " seguidores";
+        cab.querySelector(".insta-cab-num").textContent = txt;
+      }
+      cab.hidden = false;
+    }).catch(function () {});
+  }
+
   // Aviso de cookies
   var aviso = document.getElementById("cookies");
   function fecharAviso() { if (aviso) aviso.hidden = true; }
