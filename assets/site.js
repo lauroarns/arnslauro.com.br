@@ -41,6 +41,32 @@
     if (ADS_ROTULO_WHATSAPP) gtag("event", "conversion", { send_to: ADS + "/" + ADS_ROTULO_WHATSAPP });
   });
 
+  // ===== Desafio 21 Dias de Autodomínio =====
+  // Link de checkout da Hotmart. Enquanto estiver vazio, os botões abrem o WhatsApp.
+  var CHECKOUT_DESAFIO = "";
+  var params = new URLSearchParams(location.search);
+  var origem = (params.get("de") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
+  var nomesOrigem = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+
+  if (CHECKOUT_DESAFIO) {
+    var destino = CHECKOUT_DESAFIO + (origem ? (CHECKOUT_DESAFIO.indexOf("?") < 0 ? "?" : "&") + "src=" + origem : "");
+    document.querySelectorAll("a[data-comprar]").forEach(function (a) { a.href = destino; });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-comprar]");
+    if (a) gtag("event", "clique_desafio", { posicao: a.getAttribute("data-comprar"), origem: origem || "direto", checkout: CHECKOUT_DESAFIO ? "hotmart" : "whatsapp" });
+    var l = e.target.closest && e.target.closest("a[data-link]");
+    if (l) gtag("event", "clique_link", { destino: l.getAttribute("data-link"), origem: origem || "direto" });
+  });
+
+  // Página de links: ?de=instagram | tiktok | youtube muda a mensagem do WhatsApp e segue para o desafio
+  if (document.body.getAttribute("data-pagina") === "links" && origem) {
+    var wa = document.querySelector('a[data-link="terapia"]');
+    if (wa) wa.href = "https://wa.me/5541992031340?text=" + encodeURIComponent("Oi Lauro, vim pelo " + (nomesOrigem[origem] || "seu link") + " e gostaria de agendar uma conversa inicial.");
+    var d = document.querySelector('a[data-link="desafio"]');
+    if (d) d.href = "desafio.html?de=" + origem;
+  }
+
   // Aviso de cookies
   var aviso = document.getElementById("cookies");
   function fecharAviso() { if (aviso) aviso.hidden = true; }
